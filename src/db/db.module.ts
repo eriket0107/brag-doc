@@ -1,17 +1,16 @@
-import { Module } from '@nestjs/common';
-import { DrizzleRepository } from '.';
+import { Global, Module } from '@nestjs/common';
 import { DatabaseService } from './db.service';
+import { db } from './index';
 
+@Global()
 @Module({
   providers: [
+    DatabaseService,
     {
       provide: 'DATABASE',
-      useFactory: (database: DrizzleRepository) => {
-        return database;
-      },
-      inject: [DatabaseService],
+      useValue: db,
     },
   ],
-  exports: [DatabaseService],
+  exports: [DatabaseService, 'DATABASE'],
 })
 export class DatabaseModule { }

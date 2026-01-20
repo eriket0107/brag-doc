@@ -16,6 +16,7 @@ const envSchema = z.object({
   LOGS_DIR: z.string().default('logs'),
   LOG_USERNAME: z.string().default('admin'),
   LOG_PASSWORD: z.string().default('admin@123$'),
+  GOOGLE_API_KEY: z.string(),
 });
 
 const _env = envSchema.safeParse(process.env);

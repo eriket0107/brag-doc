@@ -23,7 +23,7 @@
     "noFallthroughCasesInSwitch": false,
     "paths": {
       "@/*": ["src/*"],
-      "@/env": ["./env/index.ts"],
+      "@/env": ["env/index"],
       "@/db": ["src/db/*", "src/db/index.ts"],
       "@/db/schema": ["src/db/schema/index.ts"],
       "@/types": ["src/types/*"],

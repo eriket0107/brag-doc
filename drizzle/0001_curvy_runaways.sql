@@ -1,0 +1,1 @@
+ALTER TABLE "achievements" ADD COLUMN "file_path" text NOT NULL;

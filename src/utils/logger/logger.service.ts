@@ -26,7 +26,7 @@ export class LoggerService {
     fs.appendFileSync(logFile, logEntry);
   }
 
-  createEntityLogger(entity: string): ILogger {
+  logger(entity: string): ILogger {
     return {
       info: (message: string) => {
         this.writeLog(entity, 'info', message);

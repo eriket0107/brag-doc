@@ -1,6 +1,6 @@
+import { uuid } from 'drizzle-orm/pg-core';
 import {
   pgTable,
-  serial,
   text,
   uniqueIndex,
   timestamp,
@@ -14,7 +14,7 @@ const timestamps = {
 export const usersTable = pgTable(
   'users',
   {
-    id: serial('id').primaryKey(),
+    id: uuid('id').primaryKey().notNull().defaultRandom(),
     me: text('name'),
     email: text('email'),
     ...timestamps,
