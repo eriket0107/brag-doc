@@ -1,8 +1,8 @@
 import { usersTable } from '@/users/entities/user.entity';
+import { uuid } from 'drizzle-orm/pg-core';
 import { timestamp } from 'drizzle-orm/pg-core';
 import {
   pgTable,
-  serial,
   text,
   jsonb,
   vector,
@@ -13,24 +13,26 @@ import {
 export const achievementsTable = pgTable(
   'achievements',
   {
-    id: serial('id').primaryKey(),
-    slug: text('slug').notNull(),
+    id: uuid('id').primaryKey().defaultRandom().notNull(),
+    slug: text('slug'),
     content: text('content').notNull(),
-    category: text('category').notNull(),
-    metadata: jsonb('metadata'),
+    metadata: jsonb('metadata').notNull(),
     embedding: vector('embedding', { dimensions: 768 }),
-    user_id: integer('user_id').references(() => usersTable.id, {
+    userId: uuid('user_id').references(() => usersTable.id, {
       onDelete: 'cascade',
     }),
-    updated_at: timestamp(),
-    created_at: timestamp().defaultNow().notNull(),
+    filePath: text('file_path').notNull(),
+    updatedAt: timestamp('updated_at'),
+    createdAt: timestamp('created_at').defaultNow().notNull(),
   },
   (table) => [
     index('embedding_idx').using(
       'hnsw',
       table.embedding.op('vector_cosine_ops'),
     ),
+    index('user_id_idx').on(table.userId),
+    index('slug_idx').on(table.slug),
   ],
 );
 
-export type Achievements = typeof achievementsTable.$inferSelect;
+export type Achievement = typeof achievementsTable.$inferSelect;

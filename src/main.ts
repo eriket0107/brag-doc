@@ -2,7 +2,7 @@ import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
 
-import { env } from '../env';
+import { env } from '@/env';
 import { ConsoleLogger } from '@nestjs/common';
 
 const port = env.PORT || 3000;

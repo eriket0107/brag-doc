@@ -1,6 +1,7 @@
 import { env } from '@/env';
 import { Injectable, OnModuleInit } from '@nestjs/common';
-import { drizzle } from 'drizzle-orm/postgres-js';
+import { drizzle } from 'drizzle-orm/node-postgres';
+import { Pool } from 'pg';
 
 @Injectable()
 export class DatabaseService implements OnModuleInit {
@@ -13,7 +14,9 @@ export class DatabaseService implements OnModuleInit {
       throw new Error('DATABASE_URL environment variable is not set');
     }
 
-    const client = drizzle(connectionString);
-    this.db = drizzle(client);
+    const pool = new Pool({
+      connectionString,
+    });
+    this.db = drizzle(pool);
   }
 }
